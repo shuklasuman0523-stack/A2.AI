@@ -38,7 +38,7 @@ const Header = ({ scrolled }: HeaderProps) => {
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">
             A2
           </span>
-          <span className="text-white"> Intelligence</span>
+          <span className="text-white">.AI</span>
         </div>
 
         <nav className="hidden md:flex items-center space-x-8">

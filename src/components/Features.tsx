@@ -3,6 +3,7 @@ import { Zap, Shield, Users, TrendingUp } from 'lucide-react';
 
 const Features = () => {
   const [isVisible, setIsVisible] = useState(false);
+  const [scrollOffset, setScrollOffset] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -24,6 +25,19 @@ const Features = () => {
         observer.unobserve(sectionRef.current);
       }
     };
+  }, []);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (sectionRef.current) {
+        const rect = sectionRef.current.getBoundingClientRect();
+        const scrollProgress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / window.innerHeight));
+        setScrollOffset(scrollProgress * 50); // Reduced to 30% movement for slower effect
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const features = [
@@ -58,15 +72,29 @@ const Features = () => {
       <div className="container mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 border border-gray-800 rounded-3xl overflow-hidden min-h-[600px]">
           {/* Left Part - Text Section (Smaller) */}
-          <div className="lg:col-span-4 bg-gray-900/30 p-12 flex flex-col justify-center border-r border-gray-800">
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
-              Let Your Data Take Your Business to Higher Grounds
-            </h2>
-            <p className="text-white text-sm leading-relaxed">
-              I'm a paragraph. Click here to add your own text and edit me. It's easy. 
-              Just click "Edit Text" or double click me to add your own content and make 
-              changes to the font.
-            </p>
+          <div 
+            className="lg:col-span-4 bg-gray-900/30 p-12 flex flex-col justify-center border-r border-gray-800 relative overflow-hidden"
+            style={{
+              backgroundImage: 'url(https://wallpapers.com/images/hd/professional-background-gpyiwar9suq43xgr.jpg)',
+              backgroundSize: 'cover',
+              backgroundPosition: `${scrollOffset}% center`,
+              backgroundRepeat: 'no-repeat',
+              transition: 'background-position 0.1s ease-out'
+            }}
+          >
+            {/* Dark overlay for better text readability */}
+            <div className="absolute inset-0 bg-black/60"></div>
+            
+            <div className="relative z-10">
+              <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
+                Let Your Data Take Your Business to Higher Grounds
+              </h2>
+              <p className="text-white text-sm leading-relaxed">
+                I'm a paragraph. Click here to add your own text and edit me. It's easy. 
+                Just click "Edit Text" or double click me to add your own content and make 
+                changes to the font.
+              </p>
+            </div>
           </div>
 
           {/* Right Part - 4 Cards Section (Larger) */}

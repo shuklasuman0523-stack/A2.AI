@@ -46,7 +46,7 @@ const Footer = () => {
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">
                 A2
               </span>
-              <span className="text-white"> Intelligence</span>
+              <span className="text-white">.AI</span>
             </div>
             <p className="text-gray-400 mb-6 max-w-md leading-relaxed">
               Innovating the future of technology with cutting-edge AI solutions that
